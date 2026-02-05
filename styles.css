@@ -1,0 +1,331 @@
+/* ========================================
+   Shop Nest Wheel - Dark Luxury Styles
+   ======================================== */
+
+/* --- Glassmorphism Utilities --- */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Pointer Clip Path (Diamond/Arrow) --- */
+.clip-path-polygon {
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fade-in-down {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-up {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse-slow {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.animate-fade-in-down {
+    animation: fade-in-down 0.8s ease-out forwards;
+}
+
+.animate-fade-up {
+    animation: fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 8s ease-in-out infinite;
+}
+
+/* --- Result Modal visibility classes --- */
+.modal-active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.modal-active .transform {
+    transform: scale(1) !important;
+}
+
+/* --- Custom Scrollbar for Textarea --- */
+textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+}
+
+/* --- Selection Color --- */
+::selection {
+    background: #D4AF37;
+    color: #000;
+}
+
+/* ========================================
+   Solar System Theme & Animations
+   ======================================== */
+
+body.theme-solar {
+    background: #ffffff;
+}
+
+#solarView {
+    /* 3D Perspective for orbit */
+    perspective: 1000px;
+}
+
+/* Planet Wrapper (Positions the group) */
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+}
+
+/* Ultra-Realistic 3D Planet Body */
+.planet-body {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-bottom: 4px;
+    position: relative;
+    transition: all 0.5s ease;
+    /* Multi-layer shadow for depth */
+    box-shadow:
+        inset -4px -4px 10px rgba(0, 0, 0, 0.8),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.1),
+        0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Larger planets on desktop */
+@media (min-width: 768px) {
+    .planet-body {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 8px;
+    }
+}
+
+/* Lighting overlay for all planets */
+.planet-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent 50%);
+    pointer-events: none;
+}
+
+/* Shadow side overlay */
+.planet-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, transparent 30%, rgba(0, 0, 0, 0.6) 100%);
+    pointer-events: none;
+}
+
+/* Planet Type 1: Blue Ice Giant */
+.planet-type-1 {
+    background:
+        radial-gradient(circle at 35% 35%, #a8e6ff 0%, #4facfe 30%, #0077be 60%, #003d5c 100%);
+}
+
+/* Planet Type 2: Red Mars */
+.planet-type-2 {
+    background:
+        radial-gradient(circle at 35% 35%, #ffb3a7 0%, #ff6b6b 30%, #c92a2a 60%, #7d1f1f 100%);
+}
+
+/* Planet Type 3: Green Gas Giant with bands */
+.planet-type-3 {
+    background:
+        linear-gradient(0deg,
+            #2d5016 0%, #4a7c2c 15%,
+            #6ba83d 30%, #4a7c2c 45%,
+            #2d5016 60%, #4a7c2c 75%,
+            #6ba83d 90%, #2d5016 100%),
+        radial-gradient(circle at 35% 35%, #a8e063, #56ab2f);
+    background-blend-mode: overlay;
+}
+
+/* Planet Type 4: Purple Nebula */
+.planet-type-4 {
+    background:
+        radial-gradient(circle at 35% 35%, #e0c3fc 0%, #a18cd1 30%, #7b68a6 60%, #4a3f6b 100%);
+}
+
+/* Planet Type 5: Orange Lava */
+.planet-type-5 {
+    background:
+        radial-gradient(circle at 35% 35%, #ffeb3b 0%, #ff9800 20%, #ff5722 50%, #b71c1c 100%);
+}
+
+/* Add glow effect for lava planet */
+.planet-type-5::before {
+    box-shadow: 0 0 20px rgba(255, 152, 0, 0.6);
+}
+
+/* Planet Ring (for gas giants) */
+.planet-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180%;
+    height: 35%;
+    border: 3px solid rgba(200, 180, 150, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg) rotateZ(-10deg);
+    pointer-events: none;
+    box-shadow:
+        inset 0 -2px 5px rgba(0, 0, 0, 0.5),
+        0 2px 10px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to bottom,
+            rgba(200, 180, 150, 0.3) 0%,
+            rgba(200, 180, 150, 0.1) 50%,
+            rgba(200, 180, 150, 0.3) 100%);
+}
+
+/* Label Styling - Dark labels for light background */
+.planet-label {
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-shadow: none;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Larger labels on desktop */
+@media (min-width: 768px) {
+    .planet-label {
+        padding: 6px 14px;
+        font-size: 13px;
+        border-radius: 12px;
+    }
+}
+
+/* Winner State */
+.planet.winner .planet-body {
+    width: 80px;
+    height: 80px;
+    box-shadow:
+        0 0 80px rgba(212, 175, 55, 0.8),
+        0 0 120px rgba(255, 215, 0, 0.6),
+        inset -10px -10px 30px rgba(0, 0, 0, 0.5),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.2);
+    background:
+        radial-gradient(circle at 35% 35%, #fff9c4 0%, #ffd700 20%, #ff8c00 60%, #d4af37 100%);
+    animation: winner-pulse 2s ease-in-out infinite;
+}
+
+.planet.winner .planet-label {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    font-weight: 800;
+    font-size: 16px;
+    margin-top: 10px;
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes winner-pulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 80px rgba(212, 175, 55, 0.8),
+            0 0 120px rgba(255, 215, 0, 0.6);
+    }
+
+    50% {
+        box-shadow:
+            0 0 100px rgba(212, 175, 55, 1),
+            0 0 150px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* Motion Blur Class */
+.motion-blur {
+    filter: blur(4px);
+    opacity: 0.7;
+}
+
+/* Theme Variant: Solar Blue/Purple Background */
+body.theme-solar {
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+}
+
+body.theme-solar .text-gold {
+    color: #ffd700;
+}
+
+/* Animation utilities */
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fade-in {
+    opacity: 1;
+    pointer-events: auto;
+}
